@@ -112,7 +112,7 @@ export default function AboutUs() {
               <h4 className="dyno-section-label">Flagship Product</h4>
               <h2 className="dyno-section-heading">The Dyno Scooter</h2>
               <p className="dyno-text">
-                Fully assembled in Sri Lanka with oever 40% locally manufactured
+                Fully assembled in Sri Lanka with over 40% locally manufactured
                 components. We produce inhouse injection moulded plastic parts
                  to international standards.
               </p>

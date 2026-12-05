@@ -4,6 +4,7 @@ import "./index.css";
 
 import ScrollToTop from "./Utils/ScrollToTop";
 import ImagePreloader from "./Components/ImagePreloader/ImagePreloader";
+import SnowFall from "./Components/SnowFall/SnowFall";
 import {
   FACTORY_PAGE_IMAGES,
   HOME_PAGE_IMAGES,
@@ -67,6 +68,7 @@ function App() {
   return (
     <div>
       <ScrollToTop />
+      <SnowFall />
       <Routes>
         {/* =============== HOME & MAIN PAGES =============== */}
         <Route
