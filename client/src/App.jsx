@@ -23,6 +23,7 @@ import ContactUs from "./Pages/Public/ContactUs/ContactUs";
 import AboutUs from "./Pages/Public/AboutUs/AboutUs";
 import OurFactory from "./Pages/Public/OurFactory/OurFactory";
 import Career from "./Pages/Public/Career/Career";
+import OurDealers from "./Pages/Public/OurDealers/OurDealers";
 
 // 404 page
 import NotFound from "./Components/NotFound/NotFound";
@@ -105,6 +106,14 @@ function App() {
                 <OurFactory />
               </PublicLayout>
             </ImagePreloader>
+          }
+        />
+        <Route
+          path="/our-dealers"
+          element={
+            <PublicLayout>
+              <OurDealers />
+            </PublicLayout>
           }
         />
         <Route

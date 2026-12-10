@@ -1,0 +1,121 @@
+.our-dealers-page {
+  --dealer-blue: #173b80;
+  --dealer-red: #dd011b;
+  --dealer-red-dark: #af0015;
+  --dealer-red-light: #ff6475;
+  --dealer-red-soft: #fff1f3;
+  --dealer-blue-dark: #102b60;
+  --dealer-blue-light: #83baff;
+}
+.our-dealers-page *, .our-dealers-page *::before, .our-dealers-page *::after { box-sizing: border-box; }
+.dealers-map-section, .dealers-directory-section { padding: 5rem 0; }
+.dealers-map-section { background: #090c10; }
+.dealers-section-heading { text-align: center; margin-bottom: 2rem; }
+.dealers-eyebrow { display: inline-block; margin-bottom: .65rem; color: var(--dealer-red-light); font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.dealers-section-heading h2, .dealers-directory-heading h2 { margin: 0; color: #f5f7fa; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.2; }
+.dealers-section-heading p { max-width: 580px; margin: .8rem auto 0; color: #a4afbd; line-height: 1.6; }
+.dealers-map-panel { max-width: 1200px; margin: 2rem auto 0; overflow: hidden; border: 1px solid #dce3eb; border-radius: 14px; background: #fff; box-shadow: 0 18px 50px #0004; }
+.dealers-map-copy { padding: 1.15rem 1.4rem; border-bottom: 1px solid #e2e8f0; }
+.dealers-map-count { display: inline-flex; align-items: center; gap: .6rem; color: #172033; font-size: .98rem; font-weight: 750; }
+.dealers-live-dot, .dealers-legend-dot { display: inline-block; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--dealer-blue); }
+.dealers-map-copy p { margin: .35rem 0 0; color: #64748b; font-size: .85rem; }
+.dealers-map { display: block; width: 100%; height: clamp(520px, 75vh, 760px); z-index: 0; background: #aad3df; font: inherit; }
+.dealers-map-legend { display: flex; align-items: center; gap: .55rem; padding: .85rem 1.4rem; color: #475569; background: #fff; font-size: .82rem; }
+.dealer-map-icon { display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; }
+.dealer-blue-dot { display: block; width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; background: var(--dealer-blue); box-shadow: 0 0 0 3px #173b8033, 0 2px 5px #0004; }
+.dealer-map-icon:hover .dealer-blue-dot, .dealer-map-icon.is-selected .dealer-blue-dot { width: 19px; height: 19px; background: var(--dealer-blue-dark); box-shadow: 0 0 0 4px #173b8044; }
+.dealer-map-icon:focus-visible { outline: 2px solid #173b80; outline-offset: 3px; border-radius: 50%; }
+.dealer-map-popup .leaflet-popup-content-wrapper { border-radius: 12px; }
+.dealer-map-popup .leaflet-popup-content { margin: 17px; min-width: 180px; }
+.dealer-popup-content { display: grid; gap: .55rem; color: #172033; }
+.dealer-popup-town { color: var(--dealer-blue-dark); font-size: .75rem; font-weight: 700; }
+.dealer-popup-content h3 { margin: 0; color: #172033; font-size: 1rem; line-height: 1.4; }
+.dealer-popup-content p { margin: 0; color: #475569; line-height: 1.5; }
+.dealer-popup-content .dealer-popup-person { font-weight: 600; }
+.dealer-popup-content a { color: var(--dealer-blue-dark); font-weight: 650; text-decoration: none; }
+.dealer-popup-content a:hover { text-decoration: underline; }
+.dealer-popup-phone { display: inline-flex; align-items: center; gap: .4rem; }
+.dealer-popup-filter { padding: .55rem .75rem; border: 0; border-radius: 6px; background: var(--dealer-blue-dark); color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+.dealer-popup-content small { color: #64748b; font-size: .72rem; }
+.dealers-directory-section { background: #090c10; }
+.dealers-directory-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+.dealers-results-count { flex-shrink: 0; color: #a4afbd; font-size: .86rem; }
+.dealers-filters { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; margin: 0 0 1.75rem; }
+.dealer-search, .dealer-location-filter { display: flex; align-items: center; min-height: 50px; min-width: 0; gap: .65rem; padding: 0 1rem; border: 1px solid #dce3eb; border-radius: 8px; background: #fff; color: #64748b; }
+.dealer-search { flex: 1 1 300px; }
+.dealer-location-filter { flex: 0 1 240px; }
+.dealer-search svg, .dealer-location-filter svg { flex-shrink: 0; }
+.dealer-search:focus-within, .dealer-location-filter:focus-within { border-color: var(--dealer-red); box-shadow: 0 0 0 3px #dd011b26; }
+.dealer-search input, .dealer-location-filter select { width: 100%; min-width: 0; border: 0; outline: none; padding: .6rem 0; background: transparent; color: #172033; font: inherit; font-size: .9rem; }
+.dealer-search input::placeholder { color: #64748b; }
+.dealer-location-filter select { cursor: pointer; }
+.dealer-location-filter option { color: #172033; background: #fff; }
+.dealer-clear-filters { display: inline-flex; justify-content: center; align-items: center; gap: .4rem; min-height: 44px; padding: .55rem .9rem; border: 1px solid #495363; border-radius: 7px; background: transparent; color: #e2e8f0; font: inherit; font-size: .85rem; cursor: pointer; }
+.dealer-clear-filters:hover { border-color: var(--dealer-red-light); color: #fff; }
+.dealers-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.dealer-card { display: flex; flex-direction: column; min-width: 0; min-height: 248px; padding: 1.4rem; background: #fff; border: 1px solid #e2e8f0; border-top: 3px solid var(--dealer-red); border-radius: 10px; color: #172033; box-shadow: 0 4px 14px #00000012; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.dealer-card:hover { transform: translateY(-3px); border-color: #dd011b; box-shadow: 0 10px 25px #0003; }
+.dealer-card-top { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.dealer-card-icon { flex-shrink: 0; display: grid; place-items: center; width: 42px; height: 42px; background: var(--dealer-red-soft); border-radius: 8px; color: var(--dealer-red); }
+.dealer-card-location { display: inline-flex; align-items: center; gap: .3rem; color: var(--dealer-red); font-size: .8rem; font-weight: 700; text-align: right; }
+.dealer-card-location svg { flex-shrink: 0; }
+.dealer-card-name { margin: 1rem 0 .45rem; color: #172033; font-size: 1.08rem; line-height: 1.4; font-weight: 750; overflow-wrap: anywhere; }
+.dealer-card-address { margin: 0 0 1rem; color: #64748b; font-size: .88rem; line-height: 1.6; overflow-wrap: anywhere; }
+.dealer-card-contact { margin-top: auto; }
+.dealer-card-label { display: block; margin-bottom: .2rem; color: #64748b; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.dealer-card-value { display: block; color: #334155; font-size: .88rem; overflow-wrap: anywhere; }
+.dealer-card-actions { display: flex; flex-wrap: wrap; gap: .55rem; padding-top: 1rem; margin-top: 1rem; border-top: 1px solid #e2e8f0; }
+.dealer-phone, .dealer-directions { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 42px; padding: .5rem .75rem; border: 1px solid transparent; border-radius: 7px; font-size: .83rem; font-weight: 700; text-decoration: none; transition: background .2s ease; }
+.dealer-phone { flex: 1 1 auto; background: var(--dealer-red); color: #fff; }
+.dealer-phone:hover { background: var(--dealer-red-dark); color: #fff; }
+.dealer-directions { flex: 0 1 auto; color: var(--dealer-red); border-color: #ffd7dd; background: var(--dealer-red-soft); }
+.dealer-directions:hover { background: #ffd7dd; color: var(--dealer-red-dark); }
+.our-dealers-page a:focus-visible, .our-dealers-page button:focus-visible { outline: 2px solid var(--dealer-red); outline-offset: 3px; }
+.dealers-empty-state { display: grid; justify-items: center; align-content: center; min-height: 240px; padding: 2rem; border: 1px dashed #475569; border-radius: 12px; color: #a4afbd; text-align: center; }
+.dealers-empty-state h3 { margin: .75rem 0 .25rem; color: #f5f7fa; }
+.dealers-empty-state p { margin: 0 0 1rem; }
+.dealers-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 950px) { .dealers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .dealers-map-section, .dealers-directory-section { padding: 3rem 0; }
+  .dealers-map { height: 510px; }
+  .dealers-map-panel { border-radius: 10px; }
+  .dealers-map-copy, .dealers-map-legend { padding: .9rem 1rem; }
+  .dealers-directory-heading { align-items: flex-start; flex-direction: column; gap: .7rem; }
+  .dealers-filters { align-items: stretch; flex-direction: column; gap: .65rem; }
+  .dealer-search, .dealer-location-filter { flex: 0 0 auto; width: 100%; }
+  .dealer-clear-filters { align-self: flex-start; }
+  .dealers-grid { grid-template-columns: 1fr; gap: .9rem; }
+  .dealer-card { padding: 1.2rem; min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .dealer-card, .dealer-phone, .dealer-directions { transition: none; } }
+
+/* Google Maps-style cluster badges, with a blue map / red card split. */
+.dealer-cluster-icon {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+}
+.dealer-cluster-icon span, .dealer-legend-cluster {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: var(--dealer-blue);
+  color: #ffffff;
+  box-shadow: 0 2px 6px #0003;
+  font-size: 12px;
+  font-weight: 750;
+}
+.dealer-cluster-icon:hover span { background: var(--dealer-blue-dark); }
+.dealer-cluster-icon:focus-visible { outline: 2px solid var(--dealer-blue); outline-offset: 3px; border-radius: 50%; }
+.dealer-legend-cluster { width: 20px; height: 20px; margin-left: .75rem; font-size: 10px; box-shadow: none; flex-shrink: 0; }
+.dealers-map-legend { flex-wrap: wrap; }
+.dealers-map .leaflet-control-zoom { border: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px #0003; }
+.dealers-map .leaflet-control-zoom a { width: 34px; height: 34px; line-height: 34px; color: #172033; background: #fff; }
+.dealers-map .leaflet-control-zoom a:hover { background: #f1f5f9; }
+.dealers-map .leaflet-control-zoom a.leaflet-disabled { color: #a0a0a0; }
+.dealers-map .leaflet-control-attribution { font-size: 10px; }

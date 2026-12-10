@@ -32,6 +32,7 @@ const Footer = () => {
   const navItems = [
     { to: "/", label: "Home" },
     { to: "/about", label: "About Us" },
+    { to: "/our-dealers", label: "Our Dealers" },
     {
       label: "Product/Service",
       hasDropdown: true,

@@ -61,6 +61,7 @@ function NavBar() {
       ],
     },
     { to: "/ourfactory", label: "Factory" },
+    { to: "/our-dealers", label: "Our Dealers" },
   ];
 
   return (
